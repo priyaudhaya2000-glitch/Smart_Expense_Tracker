@@ -1,0 +1,185 @@
+:root {
+  --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #ec4899 100%);
+  --emerald-grad: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  --rose-grad: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+  --bg-surface: #f8fafc;
+  --card-bg: #ffffff;
+  --border-subtle: #e2e8f0;
+  --text-main: #1e293b;
+  --text-sub: #64748b;
+  --primary: #6366f1;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.brand-logo-wrap {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--primary-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(168, 85, 247, 0.3);
+}
+
+.brand-text {
+  background: var(--primary-grad);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+/* Nav Tabs */
+.nav-pills-custom .nav-link {
+  color: var(--text-sub);
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+  background: #f1f5f9;
+  margin: 0 4px;
+  border: 1px solid transparent;
+}
+
+.nav-pills-custom .nav-link.active {
+  background: var(--primary-grad);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(99, 102, 241, 0.25);
+}
+
+/* Page Tabs */
+.tab-page {
+  display: none;
+  animation: fadeIn 0.35s ease forwards;
+}
+
+.tab-page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Custom Cards */
+.custom-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius);
+  box-shadow: 0 8px 25px -4px rgba(0, 0, 0, 0.04);
+  padding: 24px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.custom-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px -4px rgba(0, 0, 0, 0.08);
+}
+
+/* Metric Icons */
+.metric-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.metric-income {
+  background: #ecfdf5;
+  color: #059669;
+}
+
+.metric-expense {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.metric-balance {
+  background: #eef2ff;
+  color: #4f46e5;
+}
+
+/* Progress Bar */
+.progress-bar-wrap {
+  height: 10px;
+  background-color: #f1f5f9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Real-Time Live Input Alert */
+#liveTypingAlert {
+  display: none;
+  animation: pulseAlert 1.5s infinite alternate;
+}
+
+@keyframes pulseAlert {
+  0% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Transaction Rows */
+.tx-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #f8fafc;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  transition: all 0.2s ease;
+}
+
+.tx-item:hover {
+  background: #ffffff;
+  transform: translateX(4px);
+}
+
+.btn-delete {
+  color: #94a3b8;
+  border: none;
+  background: transparent;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-delete:hover {
+  color: #e11d48;
+  transform: scale(1.15);
+}
